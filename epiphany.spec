@@ -7,37 +7,37 @@ Summary:	Epiphany - WebKit-based GNOME web browser
 Summary(es.UTF-8):	Epiphany - navigador Web de GNOME basado en WebKit
 Summary(pl.UTF-8):	Epiphany - przeglądarka WWW dla GNOME
 Name:		epiphany
-Version:	48.5
-Release:	2
+Version:	50.4
+Release:	1
 License:	GPL v3+
 Group:		X11/Applications/Networking
-Source0:	https://download.gnome.org/sources/epiphany/48/%{name}-%{version}.tar.xz
-# Source0-md5:	7304b397e3eefe45d02866099beb9729
+Source0:	https://download.gnome.org/sources/epiphany/50/%{name}-%{version}.tar.xz
+# Source0-md5:	7c7f76f6c3ecfa6a4e09b7576d68d172
 URL:		https://apps.gnome.org/Epiphany/
-BuildRequires:	appstream-glib
+BuildRequires:	AppStream
 BuildRequires:	cairo-devel >= 1.2
 BuildRequires:	docbook-dtd412-xml
-BuildRequires:	gcc >= 6:4.7
+BuildRequires:	gcc >= 6:13
 BuildRequires:	gcr4-devel >= 3.9.0
 BuildRequires:	gdk-pixbuf2-devel >= 2.36.5
 BuildRequires:	gettext-tools >= 0.19.8
 BuildRequires:	gstreamer-devel >= 1.0
-BuildRequires:	glib2-devel >= 1:2.74.0
+BuildRequires:	glib2-devel >= 1:2.78.0
 BuildRequires:	gmp-devel
 %{?with_granite:BuildRequires:	granite7-devel >= 7.2.0}
 BuildRequires:	gsettings-desktop-schemas-devel
-BuildRequires:	gtk4-devel >= 4.13.3
+BuildRequires:	gtk4-devel >= 4.21.0
 BuildRequires:	gtk-webkit6-devel >= 2.43.4
 BuildRequires:	iso-codes >= 0.53
 BuildRequires:	json-glib-devel >= 1.6
-BuildRequires:	libadwaita-devel >= 1.6
+BuildRequires:	libadwaita-devel >= 1.8
 BuildRequires:	libarchive-devel
 BuildRequires:	libnotify-devel >= 0.5.1
 BuildRequires:	libportal-gtk4-devel >= 0.6
 BuildRequires:	libsecret-devel >= 0.19.0
 BuildRequires:	libsoup3-devel >= 2.99.4
 BuildRequires:	libxml2-devel >= 1:2.6.28
-BuildRequires:	meson >= 0.59.0
+BuildRequires:	meson >= 1.1
 BuildRequires:	nettle-devel >= 3.4
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
@@ -50,21 +50,21 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 BuildRequires:	yelp-tools
 Requires(post,postun):	desktop-file-utils
-Requires(post,postun):	glib2 >= 1:2.74.0
+Requires(post,postun):	glib2 >= 1:2.78.0
 Requires(post,postun):	gtk-update-icon-cache
 Requires:	bubblewrap
 Requires:	ca-certificates
 Requires:	dbus >= 1.0.2
 Requires:	gcr4 >= 3.9.0
 Requires:	gdk-pixbuf2 >= 2.36.5
-Requires:	glib2 >= 1:2.74.0
+Requires:	glib2 >= 1:2.78.0
 Requires:	gsettings-desktop-schemas
-Requires:	gtk4 >= 4.13.3
+Requires:	gtk4 >= 4.21.0
 Requires:	gtk-webkit6 >= 2.43.4
 Requires:	hicolor-icon-theme
 Requires:	iso-codes >= 0.53
 Requires:	json-glib >= 1.6
-Requires:	libadwaita >= 1.6
+Requires:	libadwaita >= 1.8
 Requires:	libnotify >= 0.5.1
 Requires:	libportal-gtk4 >= 0.6
 Requires:	libsecret >= 0.19.0
@@ -93,9 +93,14 @@ opartą na silniku renderującym WebKit.
 %prep
 %setup -q
 
+# gnu23 requires gcc 14, code builds fine with gcc 13
+%{__sed} -i -e 's/gnu23/gnu2x/' meson.build
+
 %build
 %meson \
-	%{?with_granite:-Dgranite=enabled}
+	%{?with_granite:-Dgranite=enabled} \
+	-Dman-pages=enabled \
+	-Dunit_tests=disabled
 
 %meson_build
 
@@ -127,12 +132,12 @@ rm -rf $RPM_BUILD_ROOT
 %doc NEWS README.md TODO
 %attr(755,root,root) %{_bindir}/epiphany
 %dir %{_libdir}/epiphany
-%attr(755,root,root) %{_libdir}/epiphany/libephyautofill.so
-%attr(755,root,root) %{_libdir}/epiphany/libephymain.so
-%attr(755,root,root) %{_libdir}/epiphany/libephymisc.so
-%attr(755,root,root) %{_libdir}/epiphany/libephysync.so
+%{_libdir}/epiphany/libephyautofill.so
+%{_libdir}/epiphany/libephymain.so
+%{_libdir}/epiphany/libephymisc.so
+%{_libdir}/epiphany/libephysync.so
 %dir %{_libdir}/epiphany/web-process-extensions
-%attr(755,root,root) %{_libdir}/epiphany/web-process-extensions/libephywebprocessextension.so
+%{_libdir}/epiphany/web-process-extensions/libephywebprocessextension.so
 %attr(755,root,root) %{_libexecdir}/epiphany-search-provider
 %attr(755,root,root) %{_libexecdir}/epiphany-webapp-provider
 %if "%{_libexecdir}" != "%{_libdir}"
@@ -145,7 +150,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/glib-2.0/schemas/org.gnome.Epiphany.enums.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.epiphany.gschema.xml
 %{_datadir}/gnome-shell/search-providers/org.gnome.Epiphany.SearchProvider.ini
-%{_datadir}/metainfo/org.gnome.Epiphany.appdata.xml
+%{_datadir}/metainfo/org.gnome.Epiphany.metainfo.xml
 %{_desktopdir}/org.gnome.Epiphany.desktop
 %{_iconsdir}/hicolor/scalable/apps/org.gnome.Epiphany.svg
 %{_iconsdir}/hicolor/symbolic/apps/org.gnome.Epiphany-symbolic.svg
