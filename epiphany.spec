@@ -7,12 +7,12 @@ Summary:	Epiphany - WebKit-based GNOME web browser
 Summary(es.UTF-8):	Epiphany - navigador Web de GNOME basado en WebKit
 Summary(pl.UTF-8):	Epiphany - przeglądarka WWW dla GNOME
 Name:		epiphany
-Version:	50.4
+Version:	50.6
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications/Networking
 Source0:	https://download.gnome.org/sources/epiphany/50/%{name}-%{version}.tar.xz
-# Source0-md5:	7c7f76f6c3ecfa6a4e09b7576d68d172
+# Source0-md5:	3cc2a3fd39b00b27010b781d02afd8c0
 URL:		https://apps.gnome.org/Epiphany/
 BuildRequires:	AppStream
 BuildRequires:	cairo-devel >= 1.2
