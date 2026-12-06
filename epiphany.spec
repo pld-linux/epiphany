@@ -7,22 +7,22 @@ Summary:	Epiphany - WebKit-based GNOME web browser
 Summary(es.UTF-8):	Epiphany - navigador Web de GNOME basado en WebKit
 Summary(pl.UTF-8):	Epiphany - przeglądarka WWW dla GNOME
 Name:		epiphany
-Version:	50.6
+Version:	51.3
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications/Networking
-Source0:	https://download.gnome.org/sources/epiphany/50/%{name}-%{version}.tar.xz
-# Source0-md5:	3cc2a3fd39b00b27010b781d02afd8c0
+Source0:	https://download.gnome.org/sources/epiphany/51/%{name}-%{version}.tar.xz
+# Source0-md5:	7cbb43e2f14526b42ca29b9cc4289665
 URL:		https://apps.gnome.org/Epiphany/
 BuildRequires:	AppStream
 BuildRequires:	cairo-devel >= 1.2
 BuildRequires:	docbook-dtd412-xml
-BuildRequires:	gcc >= 6:13
+BuildRequires:	gcc >= 6:14
 BuildRequires:	gcr4-devel >= 3.9.0
 BuildRequires:	gdk-pixbuf2-devel >= 2.36.5
 BuildRequires:	gettext-tools >= 0.19.8
 BuildRequires:	gstreamer-devel >= 1.0
-BuildRequires:	glib2-devel >= 1:2.78.0
+BuildRequires:	glib2-devel >= 1:2.84.0
 BuildRequires:	gmp-devel
 %{?with_granite:BuildRequires:	granite7-devel >= 7.2.0}
 BuildRequires:	gsettings-desktop-schemas-devel
@@ -34,6 +34,7 @@ BuildRequires:	libadwaita-devel >= 1.8
 BuildRequires:	libarchive-devel
 BuildRequires:	libnotify-devel >= 0.5.1
 BuildRequires:	libportal-gtk4-devel >= 0.6
+BuildRequires:	libpwquality-devel
 BuildRequires:	libsecret-devel >= 0.19.0
 BuildRequires:	libsoup3-devel >= 2.99.4
 BuildRequires:	libxml2-devel >= 1:2.6.28
@@ -44,34 +45,33 @@ BuildRequires:	pkgconfig
 BuildRequires:	rpm >= 4.4.9-56
 BuildRequires:	rpmbuild(find_lang) >= 1.23
 BuildRequires:	rpmbuild(macros) >= 2.042
-BuildRequires:	sed >= 4.0
 BuildRequires:	sqlite3-devel >= 3.22
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 BuildRequires:	yelp-tools
 Requires(post,postun):	desktop-file-utils
-Requires(post,postun):	glib2 >= 1:2.78.0
+Requires(post,postun):	glib2 >= 1:2.84.0
 Requires(post,postun):	gtk-update-icon-cache
 Requires:	bubblewrap
 Requires:	ca-certificates
 Requires:	dbus >= 1.0.2
-Requires:	gcr4 >= 3.9.0
-Requires:	gdk-pixbuf2 >= 2.36.5
-Requires:	glib2 >= 1:2.78.0
+Requires:	gcr4%{?_isa} >= 3.9.0
+Requires:	gdk-pixbuf2%{?_isa} >= 2.36.5
+Requires:	glib2%{?_isa} >= 1:2.84.0
 Requires:	gsettings-desktop-schemas
-Requires:	gtk4 >= 4.21.0
-Requires:	gtk-webkit6 >= 2.43.4
+Requires:	gtk4%{?_isa} >= 4.21.0
+Requires:	gtk-webkit6%{?_isa} >= 2.43.4
 Requires:	hicolor-icon-theme
 Requires:	iso-codes >= 0.53
-Requires:	json-glib >= 1.6
-Requires:	libadwaita >= 1.8
-Requires:	libnotify >= 0.5.1
-Requires:	libportal-gtk4 >= 0.6
-Requires:	libsecret >= 0.19.0
-Requires:	libsoup3 >= 2.99.4
-Requires:	libxml2 >= 1:2.6.28
-Requires:	nettle >= 3.4
-Requires:	sqlite3 >= 3.22
+Requires:	json-glib%{?_isa} >= 1.6
+Requires:	libadwaita%{?_isa} >= 1.8
+Requires:	libnotify%{?_isa} >= 0.5.1
+Requires:	libportal-gtk4%{?_isa} >= 0.6
+Requires:	libsecret%{?_isa} >= 0.19.0
+Requires:	libsoup3%{?_isa} >= 2.99.4
+Requires:	libxml2%{?_isa} >= 1:2.6.28
+Requires:	nettle%{?_isa} >= 3.4
+Requires:	sqlite3%{?_isa} >= 3.22
 Requires:	xdg-dbus-proxy
 Provides:	wwwbrowser
 Obsoletes:	epiphany-apidocs < 3.8.0-2
@@ -92,9 +92,6 @@ opartą na silniku renderującym WebKit.
 
 %prep
 %setup -q
-
-# gnu23 requires gcc 14, code builds fine with gcc 13
-%{__sed} -i -e 's/gnu23/gnu2x/' meson.build
 
 %build
 %meson \
